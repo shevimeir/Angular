@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { Grades } from './grades/grades';
+import { Parent } from './parent/parent';
 
 export const routes: Routes = [
-  { path: 'grades', component: Grades },
-  { path: '', pathMatch: 'full', redirectTo: 'grades' },
+  { path: '', pathMatch: 'full', redirectTo: 'parent' },
+  { path: 'parent', component: Parent },
 ];
