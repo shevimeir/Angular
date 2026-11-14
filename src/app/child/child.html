@@ -1,7 +1,6 @@
-<li *ngFor="let item of electricitem">
-  <p>{{item.name}}</p>
-  <p>{{item.description}}</p> 
-  <p> {{item.price}}</p>
-  <p [ngStyle]="{ 'background-color': 'lightgray' }">{{item.price*(1-item.presentoff/100)}}</p>
-<p [ngStyle]="{'background-color': 'lightgray'}" *ngIf="(item.price*(1-item.presentoff/100))>299 ">הנחה משתלמת</p>
-</li>
+
+<div class="timer-box">
+  <p>שניות עוברות: <strong>{{ timerSeconds }}</strong></p>
+  <button (click)="startTimer()">Start</button>
+  <button (click)="stopTimer()">Stop</button>
+</div>

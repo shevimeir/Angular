@@ -1,1 +1,6 @@
-<app-child [electricitem]="electricitem"></app-child>
+<div class="parent-box">
+    <app-child (onStopTimer)="handleTimerStop($event)"></app-child>
+      <h2>ניהול טיימר ראשי</h2>
+      <p>זמן כולל: {{ totalElapsedSeconds}} שניות</p>
+    </div>
+    
