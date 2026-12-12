@@ -2,10 +2,9 @@ import { Component, signal,computed } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Mamager } from './mamager/mamager';
 import { Secratery } from './secratery/secratery';
-import { NgIf } from '@angular/common';
 
 @Component({
-  imports: [RouterOutlet, Mamager, Secratery,NgIf],
+  imports: [RouterOutlet, Mamager, Secratery],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -28,21 +27,21 @@ protected readonly isFormValid = computed(() => this.isTermsApproved());
     this.isTermsApproved.set(checkbox.checked);
   }
 
-   permission: string = '';
-getPermission():Promise<string> {
-    return new Promise((resolve, reject) => {
+  protected readonly permission = signal('');
+
+  getPermission(): Promise<string> {
+    return new Promise((resolve) => {
       setTimeout(() => {
-       let userType = Math.random() > 0.5 ? 'mamager' : 'secratery';
-       resolve(userType);
+        const userType = Math.random() > 0.5 ? 'mamager' : 'secratery';
+        resolve(userType);
       }, 3000);
     });
   }
-    ngOnInit() {
-    this.getPermission().then(
-      (result) => {
-        this.permission = result;
-      }
-    )
+
+  ngOnInit() {
+    this.getPermission().then((result) => {
+      this.permission.set(result);
+    });
   }
 
 

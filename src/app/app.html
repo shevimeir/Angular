@@ -1,10 +1,8 @@
 <h1>אפליקציה עובדת</h1>
-<p>הרשאה: {{ permission || 'טוען...' }}</p>
+<p>הרשאה: {{ permission() || 'טוען...' }}</p>
 
-<span *ngIf="permission === 'secretary'">
+@if (permission() === 'secratery') {
   <app-secratery />
-</span>
-
-<span *ngIf="permission === 'manager'">
+} @else if (permission() === 'mamager') {
   <app-mamager />
-</span>
+}
