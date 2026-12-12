@@ -1,1 +1,10 @@
-<router-outlet />
+<h1>אפליקציה עובדת</h1>
+<p>הרשאה: {{ permission || 'טוען...' }}</p>
+
+<span *ngIf="permission === 'secretary'">
+  <app-secratery />
+</span>
+
+<span *ngIf="permission === 'manager'">
+  <app-mamager />
+</span>

@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
-import { Form } from './form/form';
+import { App } from './app';
+
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'form' },
-  { path: 'form', component: Form },
+  { path: '', pathMatch: 'full', redirectTo: 'app' },
+  { path: 'app', component: App },
 ]
